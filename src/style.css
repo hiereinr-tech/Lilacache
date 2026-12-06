@@ -942,6 +942,9 @@ body {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 #editor-container {
@@ -951,6 +954,9 @@ body {
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
     font-size: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
 }
 
 .ql-toolbar.ql-snow {
@@ -958,17 +964,33 @@ body {
     border-top-left-radius: 12px;
     border-top-right-radius: 12px;
     border-color: var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.ql-toolbar.ql-snow .ql-formats {
+    margin-right: 8px;
+    margin-bottom: 4px;
 }
 
 .ql-container.ql-snow {
     border-color: var(--border);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
 }
 
 .editor-actions {
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
+    width: 100%;
+    margin: 4px auto 0 auto;
 }
 
 .btn {
@@ -1014,7 +1036,9 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 10px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 0 4px;
 }
 
 .entries-section-header h4 {
@@ -1022,6 +1046,17 @@ body {
     align-items: center;
     gap: 8px;
     font-size: 16px;
+    margin: 0;
+}
+
+#entry-count {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--ascent-light);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 999px;
 }
 
 .entries-list {
@@ -1123,7 +1158,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 7px 16px;
-    background: var(--ascent-light);
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
     gap: 10px;
     flex-wrap: wrap;
@@ -1551,8 +1586,10 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    gap: 10px;
     padding: 6px 14px;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
@@ -1563,36 +1600,45 @@ body {
 .pagebar-tools {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 6px;
+    flex-shrink: 0;
 }
 
 .pagebar-divider {
     width: 1px;
-    height: 20px;
+    height: 18px;
     background: var(--border);
-    margin: 0 2px;
+    margin: 0 3px;
+    flex-shrink: 0;
+    align-self: center;
 }
 
 .pagebar-tabs {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 5px;
+    flex-shrink: 0;
 }
 
 .pagebar-tab {
     border: 1px solid var(--border);
     background: var(--ascent-light);
     color: var(--text);
-    padding: 4px 11px;
+    padding: 0 11px;
+    height: 28px;
+    box-sizing: border-box;
     border-radius: 999px;
     font-size: 11.5px;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: var(--transition);
 }
 
@@ -1609,7 +1655,42 @@ body {
 .pagebar-actions {
     display: flex;
     align-items: center;
+    flex-wrap: nowrap;
     gap: 5px;
+    flex-shrink: 0;
+}
+
+.scrapbook-pagebar .tool-pill-btn {
+    height: 28px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.scrapbook-pagebar .doodle-tool-select {
+    height: 28px;
+    box-sizing: border-box;
+    padding: 0 8px;
+    line-height: 28px;
+    flex-shrink: 0;
+}
+
+.scrapbook-pagebar .doodle-size-control {
+    height: 28px;
+    box-sizing: border-box;
+    padding: 0 9px;
+    flex-shrink: 0;
+}
+
+.scrapbook-pagebar .color-picker-mini {
+    width: 28px;
+    height: 28px;
+    box-sizing: border-box;
+    flex-shrink: 0;
 }
 
 .scrapbook-left-panel {
@@ -1710,7 +1791,6 @@ body {
     min-height: 0;
     display: flex;
     align-items: stretch;
-    perspective: 1900px;
 }
 
 .scrapbook-book-wrap.cover-mode {
@@ -1734,7 +1814,6 @@ body {
     grid-template-columns: 1fr 1fr;
     overflow: hidden;
     color: #2d1b2e;
-    transform-style: preserve-3d;
 }
 
 .scrapbook-book-wrap.cover-mode .scrapbook-spread {
@@ -2998,45 +3077,177 @@ body {
     color: var(--main-color);
 }
 
-@media (max-width: 680px) {
-    .scrapbook-workspace {
-        grid-template-columns: 1fr;
+@media (max-width: 768px) {
+    .scrapbook-modal {
+        padding: 0;
+    }
+    .scrapbook-modal-shell {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        border: none;
         overflow-y: auto;
     }
-    .scrapbook-left-panel {
-        height: auto;
+    .scrapbook-pagebar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 6px 10px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        flex-shrink: 0;
+    }
+    .scrapbook-pagebar::-webkit-scrollbar {
+        display: none;
+    }
+    .pagebar-left,
+    .pagebar-tools {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+        gap: 6px;
+    }
+    .scrapbook-workspace {
+        display: flex;
+        flex-direction: column;
         overflow-y: visible;
+        padding: 8px;
+        gap: 10px;
+    }
+    .scrapbook-right-panel {
+        order: 1;
+        width: 100%;
+        min-height: 440px;
+        height: auto;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+    }
+    .scrapbook-spread {
+        display: grid;
+        grid-template-columns: 380px 380px;
+        width: 760px;
+        min-height: 440px;
+        height: 440px;
+        flex: 0 0 auto;
+    }
+    .spread-page {
+        width: 100%;
+        height: 100%;
+        padding: 14px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+    .spread-left-page {
+        border-right: 1px solid rgba(71, 45, 72, 0.12);
+        box-shadow: inset -18px 0 28px -18px rgba(71, 45, 72, 0.25);
+        border-bottom: none;
+    }
+    .spread-right-page {
+        box-shadow: inset 18px 0 28px -18px rgba(71, 45, 72, 0.25);
+    }
+    .scrapbook-book-wrap.cover-mode .scrapbook-spread {
+        width: min(380px, 100%);
+        height: 480px;
+        display: block;
+    }
+    .spread-spiral-spine {
+        display: block;
+    }
+    .scrapbook-left-panel {
+        order: 2;
+        height: auto;
+        max-height: 240px;
+        overflow-y: auto;
+        flex-shrink: 0;
     }
     .scrapbook-subbar {
         flex: none;
-        max-height: none;
-        overflow: visible;
-    }
-    .scrapbook-right-panel {
-        height: auto;
-        min-height: 520px;
-    }
-    .scrapbook-spread {
-        grid-template-columns: 1fr;
-        min-height: 580px;
-        height: auto;
-    }
-    .scrapbook-book-wrap.cover-mode .scrapbook-spread {
-        width: min(400px, 100%);
-        height: 500px;
-    }
-    .spread-spiral-spine {
-        display: none;
-    }
-    .spread-left-page {
-        border-right: none;
-        border-bottom: 1px dashed rgba(71, 45, 72, 0.25);
+        max-height: 180px;
+        overflow-y: auto;
     }
 }
 
 @media (max-width: 900px) {
+    body {
+        padding: 12px;
+    }
+    #app {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 22px 18px;
+        align-items: center;
+    }
+    .app-header {
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+        gap: 12px;
+    }
+    .header-actions {
+        justify-content: center;
+        width: 100%;
+    }
     .diary-grid {
         grid-template-columns: 1fr;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0;
+        box-sizing: border-box;
+        gap: 20px;
+    }
+    .sidebar-column,
+    .content-column {
+        width: 100%;
+        max-width: 100%;
+        align-items: center;
+    }
+    .calendar,
+    .mode-tracker,
+    .music-widget,
+    .cover-customizer-box,
+    .editor-wrapper,
+    .entries-section-header,
+    .entries-list {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        box-sizing: border-box;
+    }
+    .cover-customizer-header {
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
+    .cover-bar-info {
+        justify-content: center;
+        width: 100%;
+    }
+    .cover-bar-buttons {
+        justify-content: center;
+        width: 100%;
+    }
+    .editor-actions {
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+    .entries-section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 0 4px;
     }
     .cover-customizer-grid {
         grid-template-columns: 1fr;
@@ -3044,25 +3255,41 @@ body {
 }
 
 @media (max-width: 600px) {
-    #app {
-        padding: 18px;
+    body {
+        padding: 8px;
     }
-
+    #app {
+        padding: 16px 10px;
+        border-radius: 16px;
+    }
+    .cover-bar-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    .cover-bar-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .editor-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .editor-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
     .cover-field-row {
         grid-template-columns: 1fr;
     }
-
     .photo-section {
-        padding: 20px;
-        margin: 18px auto;
+        padding: 16px 12px;
+        margin: 16px auto;
     }
-
     .memory-gallery {
-        grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
-        gap: 10px;
+        grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+        gap: 8px;
     }
-
     .app-header {
-        align-items: flex-start;
+        align-items: center;
     }
 }
