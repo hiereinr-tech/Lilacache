@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" fill="none">
+  <defs>
+    <linearGradient id="bowPink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f9a8d4"/>
+      <stop offset="50%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+    <linearGradient id="bowHighlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff1f7" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <!-- Left ribbon tail -->
+  <path d="M98 76 C75 104, 48 134, 24 156 L50 158 L62 142 C78 122, 92 98, 106 84 Z" fill="url(#bowPink)" stroke="#9d174d" stroke-width="2"/>
+  <!-- Right ribbon tail -->
+  <path d="M122 76 C145 104, 172 134, 196 156 L170 158 L158 142 C142 122, 128 98, 114 84 Z" fill="url(#bowPink)" stroke="#9d174d" stroke-width="2"/>
+  <!-- Left loop -->
+  <path d="M104 66 C82 32, 24 18, 16 54 C10 82, 62 94, 102 74 Z" fill="url(#bowPink)" stroke="#9d174d" stroke-width="2.5"/>
+  <path d="M96 64 C78 40, 34 32, 28 54 C24 72, 64 80, 96 68 Z" fill="url(#bowHighlight)"/>
+  <!-- Right loop -->
+  <path d="M116 66 C138 32, 196 18, 204 54 C210 82, 158 94, 118 74 Z" fill="url(#bowPink)" stroke="#9d174d" stroke-width="2.5"/>
+  <path d="M124 64 C142 40, 186 32, 192 54 C196 72, 156 80, 124 68 Z" fill="url(#bowHighlight)"/>
+  <!-- Center knot -->
+  <rect x="94" y="54" width="32" height="30" rx="12" fill="#db2777" stroke="#9d174d" stroke-width="2.5"/>
+  <ellipse cx="110" cy="64" rx="10" ry="5" fill="#fbcfe8" opacity="0.55"/>
+</svg>

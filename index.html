@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lilacache</title>
+    <meta name="description" content="Lilacache Digital Diary & Scrapbook Studio">
+    <meta property="og:title" content="Lilacache">
+    <meta property="og:description" content="Lilacache Digital Diary & Scrapbook Studio">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.snow.min.css">
+</head>
+<body>
+    <div id="lock-screen" class="lock-screen">
+        <div class="lock-icon"><i class='bx bxs-book-open'></i></div>
+        <h1>Lilacache</h1>
+        <p id="auth-subtitle">Log in or sign up to access your Digital Diary</p>
+
+        <div class="auth-tabs">
+            <button type="button" id="tab-login" class="auth-tab active">Log In</button>
+            <button type="button" id="tab-signup" class="auth-tab">Sign Up</button>
+        </div>
+
+        <form id="auth-form" class="auth-form">
+            <input type="email" id="auth-email" placeholder="Email address" required autocomplete="email">
+            <input type="password" id="auth-password" placeholder="Password (min. 6 characters)" minlength="6" required autocomplete="current-password">
+            <button type="submit" id="auth-submit-btn"><i class='bx bx-log-in'></i> Log In</button>
+        </form>
+
+        <div id="lock-error" class="lock-error"></div>
+    </div>
+
+    <div id="app" style="display: none;">
+        <header class="app-header">
+            <div class="brand"><i class='bx bxs-book-open'></i> Lilacache Diary</div>
+            <div class="header-actions">
+                <span id="user-email-badge" class="user-email-badge"></span>
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="search-input" placeholder="Search entries...">
+                </div>
+                <button class="theme-button" id="theme-toggle"><i class='bx bx-moon' id="theme-icon"></i></button>
+                <button id="logout-button"><i class='bx bx-log-out'></i> <span>Log Out</span></button>
+            </div>
+        </header>
+
+        <div class="diary-grid">
+            <div class="sidebar-column">
+                <div class="calendar">
+                    <div class="calendar-header">
+                        <h3 id="calendar-month-year">November 2026</h3>
+                        <div class="calendar-nav">
+                            <button id="prev-month"><i class='bx bx-chevron-left'></i></button>
+                            <button id="next-month"><i class='bx bx-chevron-right'></i></button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid"></div>
+                </div>
+
+                <div class="mode-tracker">
+                    <div class="mode-label">
+                        <i class='bx bx-smile'></i>
+                        Today's Mood: <span id="selected-mode-text">None</span>
+                    </div>
+
+                    <div class="mode-options">
+                        <button data-mode="happy" title="Happy">😊</button>
+                        <button data-mode="neutral" title="Neutral">😌</button>
+                        <button data-mode="sad" title="Sad">🥺</button>
+                        <button data-mode="angry" title="Angry">😠</button>
+                        <button data-mode="tired" title="Tired">😴</button>
+                        <button data-mode="love" title="Loved">🥰</button>
+                    </div>
+                </div>
+
+                <div class="music-widget" aria-label="Background Music Player">
+                    <div class="music-widget-top">
+                        <div class="music-cover-box" id="music-cover-box" title="Now Playing">
+                            <i class='bx bx-music' id="music-cover-icon"></i>
+                        </div>
+
+                        <div class="music-meta">
+                            <div class="music-song-title" id="music-track-title">Lilac Rain & Warm Pads</div>
+                            <div class="music-song-sub" id="music-track-source">Soft Ambient • Built-in</div>
+                        </div>
+
+                        <div class="music-top-tools">
+                            <label for="music-upload-input" class="music-mini-btn" title="Add Music">
+                                <i class='bx bx-plus'></i>
+                            </label>
+                            <input type="file" id="music-upload-input" accept="audio/*" multiple hidden>
+
+                            <div class="music-eq-bars" id="music-eq-bars" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="music-timeline-row">
+                        <span class="music-time" id="music-current-time">0:00</span>
+                        <div class="music-scrubber" id="music-scrubber" title="Seek">
+                            <div class="music-scrubber-fill" id="music-scrubber-fill"></div>
+                        </div>
+                        <span class="music-time" id="music-duration">0:00</span>
+                    </div>
+
+                    <div class="music-transport-row">
+                        <button type="button" id="music-prev-btn" class="music-transport-btn" title="Previous Track">
+                            <i class='bx bx-rewind'></i>
+                        </button>
+                        <button type="button" id="music-play-btn" class="music-transport-btn main-play" title="Play / Pause">
+                            <i class='bx bx-play' id="music-play-icon"></i>
+                        </button>
+                        <button type="button" id="music-next-btn" class="music-transport-btn" title="Next Track">
+                            <i class='bx bx-fast-forward'></i>
+                        </button>
+                        <button type="button" id="open-playlist-btn" class="music-transport-btn playlist-trigger" title="Open Playlist">
+                            <i class='bx bx-list-ul'></i>
+                        </button>
+                    </div>
+
+                    <audio id="bg-music-audio"></audio>
+                </div>
+            </div>
+
+            <div class="content-column">
+                <!-- Compact Notebook Actions Bar (Edit Cover & Open Scrapbook Editor) -->
+                <div class="cover-customizer-box compact-cover-bar">
+                    <div class="cover-customizer-header">
+                        <div class="cover-bar-info">
+                            <h4><i class='bx bxs-book'></i> <span id="compact-cover-title-label">My Day</span></h4>
+                            <span class="cover-bar-date" id="preview-cover-date">2026-12-05</span>
+                        </div>
+                        <div class="cover-bar-buttons">
+                            <button type="button" class="btn open-spread-btn" id="open-cover-editor-btn">
+                                <i class='bx bxs-palette'></i> Edit Cover
+                            </button>
+                            <button type="button" class="btn open-spread-btn" id="open-scrapbook-btn">
+                                <i class='bx bx-expand'></i> Open Big Scrapbook Editor
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Writing Box -->
+                <div class="editor-wrapper">
+                    <div id="editor-container"></div>
+                    <div class="editor-actions">
+                        <button class="btn delete" id="delete-entry-button"><i class='bx bx-trash'></i> Delete</button>
+                        <button class="btn open-spread-btn" id="open-scrapbook-btn-secondary"><i class='bx bx-brush'></i> Full Scrapbook View</button>
+                        <button class="btn save" id="save-entry-button"><i class='bx bx-save'></i> Save Entry</button>
+                    </div>
+                </div>
+
+                <!-- Scrollable Notebook Cover Entries Shelf -->
+                <div class="entries-section-header">
+                    <h4><i class='bx bx-book-bookmark'></i> My Notebook Entries</h4>
+                    <span id="entry-count">0 entries</span>
+                </div>
+                <div id="entries-list" class="entries-list">
+                    <div class="no-entries">Write your first diary entry above!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BIG FULL-SCREEN SCRAPBOOK EDITOR MODAL -->
+    <div id="scrapbook-modal" class="scrapbook-modal" aria-hidden="true">
+        <div class="scrapbook-modal-shell">
+            <div class="scrapbook-topbar">
+                <div class="scrapbook-topbar-left">
+                    <span class="scrapbook-badge"><i class='bx bxs-book-heart'></i> Scrapbook Studio</span>
+                    <span id="scrapbook-date-label" class="scrapbook-date-label">2026-12-05</span>
+                    <span id="scrapbook-save-status" class="scrapbook-save-status" aria-live="polite"></span>
+                </div>
+
+                <div class="scrapbook-topbar-actions">
+                    <button type="button" class="btn open-spread-btn" id="scrapbook-export-btn" title="Download as PNG">
+                        <i class='bx bx-download'></i> Export PNG
+                    </button>
+                    <button type="button" class="btn save" id="scrapbook-save-btn">
+                        <i class='bx bx-save'></i> Save
+                    </button>
+                    <button type="button" class="btn exit-btn" id="scrapbook-exit-btn">
+                        <i class='bx bx-x'></i> Exit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cover & Pages Switcher + Undo/Redo + Doodle Pens Row -->
+            <div class="scrapbook-pagebar">
+                <div class="pagebar-left">
+                    <div class="pagebar-tabs" id="scrapbook-page-tabs"></div>
+                    <div class="pagebar-actions">
+                        <button type="button" class="tool-pill-btn" id="add-scrapbook-page-btn">
+                            <i class='bx bx-plus'></i> Add Page
+                        </button>
+                        <button type="button" class="tool-pill-btn danger-soft" id="remove-scrapbook-page-btn">
+                            <i class='bx bx-minus'></i> Remove Page
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pagebar-tools">
+                    <button type="button" class="tool-pill-btn" id="scrapbook-undo-btn" title="Undo (Ctrl+Z)" disabled>
+                        <i class='bx bx-undo'></i> Undo
+                    </button>
+                    <button type="button" class="tool-pill-btn" id="scrapbook-redo-btn" title="Redo (Ctrl+Y)" disabled>
+                        <i class='bx bx-redo'></i> Redo
+                    </button>
+                    <span class="pagebar-divider" aria-hidden="true"></span>
+                    <button type="button" class="tool-pill-btn" id="toggle-doodle-btn">
+                        <i class='bx bxs-edit-alt'></i> Doodle
+                    </button>
+                    <select id="doodle-tool-select" class="doodle-tool-select" title="Pen / Marker Type" aria-label="Pen Type">
+                        <option value="pen">Fine Pen</option>
+                        <option value="marker">Bold Marker</option>
+                        <option value="highlighter">Highlighter</option>
+                        <option value="crayon">Crayon</option>
+                        <option value="chalk">Chalk</option>
+                        <option value="glow">Neon Glow</option>
+                    </select>
+                    <button type="button" class="tool-pill-btn" id="doodle-eraser-btn" title="Doodle Eraser">
+                        <i class='bx bxs-eraser'></i> Eraser
+                    </button>
+                    <label class="doodle-size-control" title="Adjust Pen / Eraser Size">
+                        <span>Size</span>
+                        <input type="range" id="doodle-size-input" min="1" max="32" value="4" class="doodle-size-slider" aria-label="Pen size">
+                        <span id="doodle-size-label" class="doodle-size-label">4px</span>
+                    </label>
+                    <input type="color" id="doodle-color-input" value="#c710a0" title="Doodle Color" class="color-picker-mini">
+                    <button type="button" class="tool-pill-btn danger-soft" id="clear-doodle-btn" title="Clear all doodles on current spread">
+                        <i class='bx bx-eraser'></i> Clear Doodle
+                    </button>
+                </div>
+            </div>
+
+            <div class="scrapbook-workspace">
+                <div class="scrapbook-left-panel">
+                    <div class="scrapbook-toolbar">
+                        <div class="toolbar-top-row">
+                            <div class="toolbar-group" id="page-layout-group">
+                                <label>
+                                    <span>Layout:</span>
+                                    <select id="scrapbook-paper-select">
+                                        <option value="paper-grid">Grid Collage</option>
+                                        <option value="paper-lined">Notebook Lined</option>
+                                        <option value="paper-dots">Dot Journal</option>
+                                        <option value="paper-pastel">Pastel Scrapbook</option>
+                                        <option value="paper-cream-grid">Warm Cream Grid</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <button type="button" class="tool-pill-btn danger-soft" id="clear-spread-items-btn" title="Remove all stickers and cards from spread">
+                                <i class='bx bx-trash'></i> Clear Items
+                            </button>
+                        </div>
+
+                        <div class="toolbar-group toolbox-tabs-group">
+                            <div class="toolbox-tabs" role="tablist">
+                                <button type="button" class="toolbox-tab active" data-tab="stickers">Stickers</button>
+                                <button type="button" class="toolbox-tab" data-tab="papers">Torn Papers</button>
+                                <button type="button" class="toolbox-tab" data-tab="letters">Letters</button>
+                                <button type="button" class="toolbox-tab" data-tab="cards">Cards & Photos</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabbed Sticker & Collage Drawer -->
+                    <div class="scrapbook-subbar">
+                        <div class="subbar-panel active" data-panel="stickers">
+                            <span class="toolbar-label">Scrapbook Stickers:</span>
+                            <div class="sticker-tray" id="image-sticker-tray"></div>
+                            <span class="subbar-divider"></span>
+                            <div class="sticker-tray" id="sticker-tray"></div>
+                        </div>
+
+                        <div class="subbar-panel" data-panel="papers">
+                            <span class="toolbar-label">Torn Collage Papers:</span>
+                            <div class="sticker-tray" id="torn-paper-tray"></div>
+                        </div>
+
+                        <div class="subbar-panel" data-panel="letters">
+                            <div class="cutout-builder">
+                                <input type="text" id="cutout-word-input" maxlength="24" placeholder="Type cutout title...">
+                                <button type="button" class="tool-pill-btn active" id="add-cutout-word-btn">
+                                    <i class='bx bx-font'></i> Add Word
+                                </button>
+                            </div>
+                            <span class="subbar-divider"></span>
+                            <div class="letter-picker-tray" id="letter-picker-tray" title="Click a letter to add individually"></div>
+                        </div>
+
+                        <div class="subbar-panel subbar-cards-panel" data-panel="cards">
+                            <div class="cards-quick-row">
+                                <button type="button" class="tool-pill-btn" id="add-cutout-text-btn">
+                                    <i class='bx bx-note'></i> Sticky Note
+                                </button>
+                                <button type="button" class="tool-pill-btn" id="add-lined-card-btn">
+                                    <i class='bx bx-detail'></i> Lined Card
+                                </button>
+                                <button type="button" class="tool-pill-btn" id="add-todo-card-btn">
+                                    <i class='bx bx-list-check'></i> To-Do Card
+                                </button>
+                                <button type="button" class="tool-pill-btn" id="add-calendar-card-btn">
+                                    <i class='bx bx-calendar'></i> Mini Calendar
+                                </button>
+                                <label for="scrapbook-photo-cutout-input" class="tool-pill-btn">
+                                    <i class='bx bx-camera'></i> Upload Photo
+                                </label>
+                                <input type="file" id="scrapbook-photo-cutout-input" accept="image/*" hidden>
+                                <button type="button" class="tool-pill-btn" id="add-archive-photo-btn">
+                                    <i class='bx bx-images'></i> Archives
+                                </button>
+                            </div>
+                            <div class="cards-trays-row">
+                                <div class="tray-group">
+                                    <span class="toolbar-label">Notes &amp; ID Cards:</span>
+                                    <div class="sticker-tray" id="designed-note-tray"></div>
+                                </div>
+                                <span class="subbar-divider"></span>
+                                <div class="tray-group">
+                                    <span class="toolbar-label">Photo Frames:</span>
+                                    <div class="sticker-tray" id="photo-frame-tray"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="page-story-panel" class="left-subpanel">
+                        <input type="text" id="scrapbook-heading-input" class="scrapbook-heading-input" placeholder="Journal Spread Title (e.g., Journaling Time, Weekend Vlog)...">
+                        <div id="scrapbook-quill-container"></div>
+                    </div>
+
+                    <div id="cover-settings-panel" class="left-subpanel cover-settings-panel" style="display: none;">
+                        <h4 class="cover-panel-heading"><i class='bx bxs-book'></i> Cover Settings</h4>
+                        <label class="cover-field">
+                            <span>Cover Title</span>
+                            <input type="text" id="cover-title-input" maxlength="28" placeholder="e.g., My Day, Notes, Dreamy">
+                        </label>
+                        <label class="cover-field">
+                            <span>Cover Quote / Subtitle</span>
+                            <input type="text" id="cover-sub-input" maxlength="44" placeholder="e.g., Good things take time">
+                        </label>
+                        <label class="cover-field">
+                            <span>Cover Theme</span>
+                            <select id="cover-style-select">
+                                <option value="cover-minimal-pink">Minimal Pink</option>
+                                <option value="cover-pink-bow">Pink Bow</option>
+                                <option value="cover-checkerboard">Checkerboard</option>
+                                <option value="cover-clouds">Clouds</option>
+                                <option value="cover-pink-swirls">Pink Swirls</option>
+                                <option value="cover-blush">Blush Aesthetic</option>
+                                <option value="cover-butterfly">Butterfly</option>
+                                <option value="cover-black-waves">Black Waves</option>
+                                <option value="cover-quote">Quote Cover</option>
+                            </select>
+                        </label>
+                        <label class="cover-field">
+                            <span>Center Sticker</span>
+                            <select id="cover-sticker-select">
+                                <option value="🎀">🎀 Bow</option>
+                                <option value="🦋">🦋 Butterfly</option>
+                                <option value="🌸">🌸 Blossom</option>
+                                <option value="✨">✨ Sparkles</option>
+                                <option value="🤍">🤍 White Heart</option>
+                                <option value="🍓">🍓 Strawberry</option>
+                                <option value="🌙">🌙 Moon</option>
+                                <option value="⭐">⭐ Star</option>
+                            </select>
+                        </label>
+                        <label class="cover-toggle-row">
+                            <input type="checkbox" id="cover-show-plaque-checkbox" checked>
+                            <span>Show center title card on cover</span>
+                        </label>
+                        <p class="cover-panel-hint">Drag stickers, torn papers, cutout letters, photos, and doodles directly onto the cover on the right!</p>
+                    </div>
+                </div>
+
+                <div class="scrapbook-right-panel">
+                    <div class="scrapbook-book-wrap" id="scrapbook-book-wrap">
+                        <div id="scrapbook-spread" class="scrapbook-spread paper-grid">
+                            <div class="spread-spiral-spine" aria-hidden="true"></div>
+                            <div class="spread-page spread-left-page">
+                                <span class="spread-page-hint"></span>
+                            </div>
+                            <div class="spread-page spread-right-page">
+                                <span class="spread-page-hint"></span>
+                            </div>
+
+                            <!-- Center plaque shown only in Cover Mode when enabled -->
+                            <div id="cover-plaque-overlay" class="cover-plaque-overlay" style="display: none;">
+                                <span class="cover-date-tag" id="studio-cover-date">2026-12-05</span>
+                                <div class="cover-sticker-badge" id="studio-cover-sticker">🎀</div>
+                                <h5 class="cover-title-text" id="studio-cover-title">My Day</h5>
+                                <p class="cover-sub-text" id="studio-cover-sub">Little moments & memories</p>
+                            </div>
+
+                            <div id="scrapbook-items-layer" class="scrapbook-items-layer"></div>
+                            <canvas id="scrapbook-doodle-canvas" class="scrapbook-doodle-canvas"></canvas>
+                            <div id="book-flip-leaf" class="book-flip-leaf" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ARCHIVE / DEVICE PHOTO PICKER MODAL FOR SCRAPBOOK -->
+    <div id="archive-picker-modal" class="playlist-modal" role="dialog" aria-modal="true" aria-labelledby="archive-picker-title">
+        <div class="playlist-modal-card archive-picker-card">
+            <div class="playlist-modal-header">
+                <h4 id="archive-picker-title"><i class='bx bx-images'></i> Choose Photo</h4>
+                <div class="archive-picker-header-actions">
+                    <label for="picker-device-photo-input" class="tool-pill-btn active" style="cursor: pointer;">
+                        <i class='bx bx-upload'></i> Upload from Device
+                    </label>
+                    <input type="file" id="picker-device-photo-input" accept="image/*" hidden>
+                    <button type="button" id="close-archive-picker-btn" class="music-mini-btn" title="Close">
+                        <i class='bx bx-x'></i>
+                    </button>
+                </div>
+            </div>
+            <div id="archive-picker-grid" class="archive-picker-grid"></div>
+        </div>
+    </div>
+
+    <div id="playlist-modal" class="playlist-modal" role="dialog" aria-modal="true" aria-labelledby="playlist-modal-title">
+        <div class="playlist-modal-card">
+            <div class="playlist-modal-header">
+                <h4 id="playlist-modal-title"><i class='bx bxs-playlist'></i> Playlist</h4>
+                <button type="button" id="close-playlist-btn" class="music-mini-btn" title="Close Playlist">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+            <ul id="playlist-list" class="playlist-list"></ul>
+        </div>
+    </div>
+
+    <section class="photo-section" id="archives-section" style="display: none;" aria-labelledby="memories-title">
+        <h3 id="memories-title">My Archives ♡</h3>
+
+        <div class="memory-group">
+            <h4>Photos</h4>
+            <label for="photoUpload" class="upload-btn"><i class='bx bx-image-add'></i> Add Photos</label>
+            <input type="file" id="photoUpload" accept="image/*" multiple hidden>
+            <div id="photoGallery" class="memory-gallery photo-gallery"></div>
+        </div>
+
+        <div class="memory-group">
+            <h4>Videos</h4>
+            <label for="videoUpload" class="upload-btn"><i class='bx bx-video-plus'></i> Add Videos</label>
+            <input type="file" id="videoUpload" accept="video/*" multiple hidden>
+            <div id="videoGallery" class="memory-gallery video-gallery"></div>
+        </div>
+    </section>
+
+    <div id="memoryViewer" class="memory-viewer" aria-hidden="true">
+        <button type="button" id="memoryViewerClose" class="memory-viewer-close" aria-label="Close">&times;</button>
+        <div id="memoryViewerContent" class="memory-viewer-content"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="social-icons">
+            <a href="fb" target="_blank" rel="noopener noreferrer"><i class='bx bxl-facebook'></i></a>
+            <a href="ins" target="_blank" rel="noopener noreferrer"><i class='bx bxl-instagram'></i></a>
+            <a href="tt" target="_blank" rel="noopener noreferrer"><i class='bx bxl-tiktok'></i></a>
+        </div>
+        <p class="copyright">© 2026 Ruiz | All Rights Reserved</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.min.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

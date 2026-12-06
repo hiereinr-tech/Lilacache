@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" fill="none">
+  <defs>
+    <pattern id="lilacGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#f3d5fb"/>
+      <rect width="12" height="12" fill="#d8a2ee" fill-opacity="0.55"/>
+      <rect x="12" y="12" width="12" height="12" fill="#d8a2ee" fill-opacity="0.55"/>
+    </pattern>
+  </defs>
+  <path d="M0,12 Q30,4 65,10 T130,8 T200,14 T275,7 T350,12 T420,9 L420,96 Q385,108 350,95 T280,104 T210,92 T140,106 T70,94 T0,102 Z" fill="#fffdf9" stroke="#e2d9e8" stroke-width="1.5"/>
+  <path d="M4,18 Q35,10 70,16 T135,14 T205,19 T280,12 T355,17 T416,14 L416,88 Q380,100 345,87 T275,96 T205,84 T135,98 T65,86 T4,94 Z" fill="url(#lilacGrid)"/>
+</svg>

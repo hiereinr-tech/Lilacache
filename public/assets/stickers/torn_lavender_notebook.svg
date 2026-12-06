@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" fill="none">
+  <defs>
+    <pattern id="lilacNotebook" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#fbf5ff"/>
+      <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#c084fc" stroke-opacity="0.35" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <path d="M6,6 L272,8 C258,48 222,74 206,112 C188,154 142,168 122,204 C98,244 46,246 8,274 Z" fill="#ffffff" stroke="#d8b4fe" stroke-width="2"/>
+  <path d="M12,12 L262,14 C248,50 214,74 198,110 C180,150 136,162 116,198 C94,235 48,238 12,262 Z" fill="url(#lilacNotebook)"/>
+</svg>

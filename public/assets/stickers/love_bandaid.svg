@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 86" fill="none">
+  <rect x="6" y="8" width="228" height="70" rx="35" fill="#fbcfe8" stroke="#be185d" stroke-width="2.5"/>
+  <rect x="14" y="15" width="212" height="56" rx="28" fill="#fdf2f8" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Side perforations -->
+  <circle cx="34" cy="30" r="2.6" fill="#ec4899" opacity="0.55"/>
+  <circle cx="48" cy="30" r="2.6" fill="#ec4899" opacity="0.55"/>
+  <circle cx="34" cy="43" r="2.6" fill="#ec4899" opacity="0.55"/>
+  <circle cx="48" cy="43" r="2.6" fill="#ec4899" opacity="0.55"/>
+  <circle cx="34" cy="56" r="2.6" fill="#ec4899" opacity="0.55"/>
+  <circle cx="48" cy="56" r="2.6" fill="#ec4899" opacity="0.55"/>
+  <circle cx="192" cy="30" r="2.6" fill="#ec4899" opacity="0.55"/>
+  <circle cx="206" cy="30" r="2.6" fill="#ec4899" opacity="0.55"/>
+  <circle cx="192" cy="43" r="2.6" fill="#ec4899" opacity="0.55"/>
+  <circle cx="206" cy="43" r="2.6" fill="#ec4899" opacity="0.55"/>
+  <circle cx="192" cy="56" r="2.6" fill="#ec4899" opacity="0.55"/>
+  <circle cx="206" cy="56" r="2.6" fill="#ec4899" opacity="0.55"/>
+  <!-- Center pad -->
+  <rect x="64" y="18" width="112" height="50" rx="12" fill="#ffe4ef" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="120" y="39" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="13" fill="#9d174d">HANDLE WITH</text>
+  <text x="120" y="57" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="17" fill="#db2777">Love ♥</text>
+</svg>
